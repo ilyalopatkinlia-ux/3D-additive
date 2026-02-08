@@ -1,0 +1,363 @@
+/* Cyberpunk Hi-Tech Style */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto Mono', monospace;
+    background: #0a0a0f;
+    color: #e0e0ff;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Анимированная сетка на фоне */
+.cyber-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 150, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 150, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -2;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+}
+
+/* Эффект глитча */
+.glitch-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 95%, rgba(255, 0, 255, 0.03) 100%),
+                linear-gradient(-45deg, transparent 95%, rgba(0, 255, 255, 0.03) 100%);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Хедер */
+.cyber-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    border: 1px solid rgba(0, 150, 255, 0.3);
+    background: rgba(10, 15, 30, 0.7);
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+    animation: scanLine 3s linear infinite;
+}
+
+@keyframes scanLine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+h1.glitch {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    position: relative;
+    letter-spacing: 3px;
+}
+
+.neon-blue {
+    color: #00f3ff;
+    text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff;
+}
+
+.neon-pink {
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #a0a0ff;
+    margin-top: 1rem;
+}
+
+.blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hologram-line {
+    height: 2px;
+    width: 80%;
+    margin: 1.5rem auto 0;
+    background: linear-gradient(90deg, transparent, #00f3ff, #ff00ff, transparent);
+}
+
+/* Статистика */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: rgba(20, 25, 40, 0.8);
+    border: 1px solid rgba(0, 150, 255, 0.4);
+    padding: 1.5rem;
+    text-align: center;
+    min-width: 180px;
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #00f3ff;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+}
+
+.scan-effect::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+    animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: -2px; }
+    100% { top: calc(100% + 2px); }
+}
+
+.stat-icon {
+    font-size: 2rem;
+    color: #00f3ff;
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 10px #00f3ff;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #a0a0ff;
+    margin-top: 0.5rem;
+}
+
+/* Профессии */
+.professions {
+    margin: 4rem 0;
+}
+
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    color: #ffffff;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.highlight {
+    color: #ff00ff;
+}
+
+.profession-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.cyber-card {
+    background: linear-gradient(145deg, rgba(30, 35, 60, 0.8), rgba(10, 15, 30, 0.9));
+    border: 1px solid rgba(0, 150, 255, 0.3);
+    padding: 1.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-card:hover {
+    border-color: #00f3ff;
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+    transform: translateY(-5px);
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.2rem;
+}
+
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.neon-icon {
+    color: #00f3ff;
+    text-shadow: 0 0 8px #00f3ff;
+}
+
+.cyber-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.tech-tag {
+    display: inline-block;
+    background: rgba(0, 243, 255, 0.1);
+    color: #00f3ff;
+    padding: 0.3rem 0.8rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+.card-body p {
+    color: #c0c0ff;
+    line-height: 1.5;
+    margin-bottom: 1.2rem;
+}
+
+.cyber-list {
+    list-style: none;
+}
+
+.cyber-list li {
+    padding: 0.4rem 0;
+    color: #a0a0ff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cyber-list i {
+    color: #00f3ff;
+    font-size: 0.9rem;
+}
+
+.card-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 150, 255, 0.2);
+}
+
+.salary {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    color: #ffcc00;
+    text-shadow: 0 0 5px #ffcc00;
+}
+
+/* Технологии */
+.tech-section {
+    margin: 4rem 0;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.tech-item {
+    background: rgba(20, 25, 40, 0.6);
+    border-left: 3px solid #00f3ff;
+    padding: 1.2rem;
+}
+
+.tech-item h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.neon-cyan { color: #00f3ff; text-shadow: 0 0 8px #00f3ff; }
+.neon-green { color: #00ff88; text-shadow: 0 0 8px #00ff88; }
+.neon-yellow { color: #ffff00; text-shadow: 0 0 8px #ffff00; }
+.neon-purple { color: #aa00ff; text-shadow: 0 0 8px #aa00ff; }
+
+.tech-item p {
+    color: #b0b0ff;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Конец */
+.end-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4rem 0 2rem;
+}
+
+.end-dash {
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+}
+
+.end-text {
+    padding: 0 1.5rem;
+    color: #a0a0ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .container { padding: 1rem; }
+    h1.glitch { font-size: 2.5rem; }
+    .stats { flex-direction: column; align-items: center; }
+    .profession-grid { grid-template-columns: 1fr; }
+    .tech-grid { grid-template-columns: 1fr; }
+    .cyber-header { padding: 1.5rem; }
+}

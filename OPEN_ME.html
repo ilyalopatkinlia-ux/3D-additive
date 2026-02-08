@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★ Запуск сайта ★</title>
+    <style>
+        body {
+            background: #0a0a0f;
+            color: #00f3ff;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            border: 2px solid #00f3ff;
+            padding: 3rem;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+            background: rgba(10, 15, 30, 0.9);
+            max-width: 600px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px #00f3ff;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: transparent;
+            color: #00f3ff;
+            border: 2px solid #00f3ff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #00f3ff;
+            color: #000;
+            box-shadow: 0 0 20px #00f3ff;
+        }
+        .path {
+            color: #ff00ff;
+            font-weight: bold;
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+        .blink {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 3D-PRINT CAREERS</h1>
+        <p>Сайт в стиле hi-tech о профессиях в 3D-печати готов к запуску.</p>
+        <div class="path">Папка: 3d_printing_careers_site</div>
+        <p>Откройте файл <strong>index.html</strong> в браузере</p>
+        <p class="blink">▼</p>
+        <a href="index.html" class="btn">ЗАПУСТИТЬ САЙТ</a>
+        <p style="margin-top: 2rem; color: #a0a0ff; font-size: 0.9rem;">Просто нажмите кнопку выше или откройте index.html напрямую</p>
+    </div>
+</body>
+</html>
